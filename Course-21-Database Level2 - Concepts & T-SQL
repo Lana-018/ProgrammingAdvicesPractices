@@ -1,0 +1,23 @@
+-- Task: Write a script with a WHILE loop that iterates through years from 1957 to 2020.
+-- Inside the loop:
+-- 1. If the year is 2012, use CONTINUE to skip the print/processing for that specific year.
+-- 2. For all other years, calculate the total number of vehicles manufactured in that year.
+-- 3. If the total number of vehicles in that year is less than 130, use BREAK to terminate the loop entirely.
+-- Otherwise, print the year and the vehicle count.
+declare @year int=1957;
+declare @result int;
+while @year<=2020
+begin 
+if(@year=2012)
+begin 
+set @year+=1;
+continue
+end
+select @result=count(*) from vehicledetails where year=@year;
+if(@result<130)
+break;
+
+print 'Year:'+cast(@year as varchar)+' ,Number of cars:'+cast(@result as varchar); 
+
+set @year+=1;
+end
