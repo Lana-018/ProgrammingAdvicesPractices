@@ -1,0 +1,52 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace course_22_practices
+{
+    internal class Program
+    {
+        static void Main(string[] args)
+        {
+            List<string> Students = new List<string>
+            {
+            "Ahmad", "Omar", "Sara", "Khaled", "Lana"
+            };
+            Students.Add("Hamed");
+            Students.Insert(2, "Marwa");
+            Students.Remove("Omar");
+            Students.ForEach(Student => Console.WriteLine(Student));
+
+            Console.WriteLine("students number:"+Students.Count());
+            if (Students.Contains("Sara"))
+                Console.WriteLine("Yes");
+            else Console.WriteLine("No");
+
+            //----------------------------------------------
+            List<int> Grades = new List<int>
+            {
+                90, 75, 60, 85, 40, 95, 55
+            };
+            Console.WriteLine("Sum:" + Grades.Sum());
+            Console.WriteLine("Average:" + Grades.Average());
+            Console.WriteLine("Passed student:" + Grades.Count(grade=>grade>=50));
+            Console.WriteLine("Failed student:" + Grades.Count(grade => grade < 50));
+            Console.WriteLine("Max grade:" + Grades.Max()+" ,Min:"+Grades.Min());
+            Grades.RemoveAll(grade=>grade<50);
+            Grades.ForEach(Grade => Console.WriteLine(Grade));
+            //----------------------------------------------
+            List<int> Numbers = new List<int>
+            {
+                1, 2, 3, 2, 4, 1, 5, 3, 6
+            };
+            foreach (int n in Numbers.Distinct())
+                Console.WriteLine(n);
+            Numbers.RemoveAll(n=>n%2==0);
+            Numbers.ForEach(n => Console.WriteLine(n));
+            //----------------------------------------------
+
+        }
+    }
+}
