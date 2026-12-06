@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace course_22_practices
 {
-    internal class Program
+    internal class Program 
     {
         public class clsProduct
         {
