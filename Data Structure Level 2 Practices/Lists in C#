@@ -8,6 +8,49 @@ namespace course_22_practices
 {
     internal class Program
     {
+        public class clsProduct
+        {
+            public int ID { get; set; }
+            public string Name { get; set; }
+            public decimal Price { get; set; }
+            public int Quantity { get; set; }
+            public clsProduct(int ID,string Name,decimal Price,int Quantity)
+            {
+                this.ID= ID;
+                this.Name= Name;
+                this.Price= Price;
+                this.Quantity=Quantity;
+            }
+        }
+        static void FindProductByProductName(string ProductName,List<clsProduct>Products)
+        {
+            foreach (clsProduct p in Products)
+            {
+                if (p.Name.ToLower() == ProductName.ToLower())
+                {
+                    Console.WriteLine("Product ID:" + p.ID);
+                    Console.WriteLine("Product Name:" + p.Name);
+                    Console.WriteLine("Product Quantity:" + p.Quantity);
+                    Console.WriteLine("Product Price:" + p.Price);
+
+                }
+                else Console.WriteLine("No product found!");
+            }
+        }
+        
+        static void TotalAmount(List<clsProduct> Products)
+        {
+            foreach (clsProduct p in Products)
+            {
+                Console.WriteLine("Product ID:" + p.ID);
+                Console.WriteLine("Product Name:" + p.Name);
+                Console.WriteLine("Product Quantity:" + p.Quantity);
+                Console.WriteLine("Product Price:" + p.Price);
+                Console.WriteLine("Total Value of Product Stock:" + p.Price*p.Quantity);
+                Console.WriteLine("-----------------------------------------------------");
+
+            }
+        }
         static void Main(string[] args)
         {
             List<string> Students = new List<string>
@@ -16,7 +59,7 @@ namespace course_22_practices
             };
             Students.Add("Hamed");
             Students.Insert(2, "Marwa");
-            Students.Remove("Omar");
+            Students.Remove("omar");
             Students.ForEach(Student => Console.WriteLine(Student));
 
             Console.WriteLine("students number:"+Students.Count());
@@ -25,6 +68,7 @@ namespace course_22_practices
             else Console.WriteLine("No");
 
             //----------------------------------------------
+            Console.WriteLine("-------------------------------------------------------");
             List<int> Grades = new List<int>
             {
                 90, 75, 60, 85, 40, 95, 55
@@ -37,6 +81,7 @@ namespace course_22_practices
             Grades.RemoveAll(grade=>grade<50);
             Grades.ForEach(Grade => Console.WriteLine(Grade));
             //----------------------------------------------
+            Console.WriteLine("-------------------------------------------------------");
             List<int> Numbers = new List<int>
             {
                 1, 2, 3, 2, 4, 1, 5, 3, 6
@@ -46,7 +91,47 @@ namespace course_22_practices
             Numbers.RemoveAll(n=>n%2==0);
             Numbers.ForEach(n => Console.WriteLine(n));
             //----------------------------------------------
+            string StudentName;
+            Console.WriteLine("-------------------------------------------------------");
+            Console.WriteLine("Enter the student name?");
+            StudentName=Console.ReadLine();
+            if (Students.Contains(StudentName))
+                Console.WriteLine(Students.IndexOf(StudentName));
+            else
+            {
+                Console.WriteLine("Students list does not contain this name,it is added!");
+                Students.Add(StudentName);
+            }
+            //----------------------------------------------
+            Console.WriteLine("-------------------------------------------------------");
+            List<clsProduct> Products = new List<clsProduct>();
+           //Adding products
+            Products.Add(new clsProduct(1, "T-shirt", 10, 100));
+            Products.Add(new clsProduct(2, "Pants", 20, 100));
+            Products.Add(new clsProduct(3, "Dress", 30, 100));
+            Products.Add(new clsProduct(4, "hat", 5, 100));
+            Products.Add(new clsProduct(5, "Shoes", 25, 100));
+            //Delete product by ID
+            Products.RemoveAll(p=>p.ID==5);
+            //Find product by Product Name
+            FindProductByProductName("T-shirt", Products);
+            //Calculate total amount
+            TotalAmount(Products);
+            //Print products info where quantity <5
+            foreach (clsProduct p in Products)
+            {
+                if (p.Quantity < 5)
+                {
+                    Console.WriteLine("Product ID:" + p.ID);
+                    Console.WriteLine("Product Name:" + p.Name);
+                    Console.WriteLine("Product Quantity:" + p.Quantity);
+                    Console.WriteLine("Product Price:" + p.Price);
+                    Console.WriteLine("-----------------------------------------------------");
 
+                }
+            }
+            //Number of products that's price is greater than or equal 100
+            Console.WriteLine("Number of products that's price is greater than or equal 100"+Products.Count(p => p.Price>=100));
         }
     }
 }
