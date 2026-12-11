@@ -1,1 +1,97 @@
-.
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace Practice_on_lists
+{
+    internal class Program
+    {
+        public class clsProduct
+        {
+            public int ID { get; set; }
+            public string Name { get; set; }
+            public decimal Price { get; set; }
+            public int Quantity { get; set; }
+            public clsProduct(int ID, string Name, decimal Price, int Quantity)
+            {
+                this.ID = ID;
+                this.Name = Name;
+                this.Price = Price;
+                this.Quantity = Quantity;
+            }
+        }
+        static void Main(string[] args)
+        {
+            List<int> Numbers = new List<int>
+            {
+                12, 5, 30, 18, 7, 42, 25, 10, 3, 50
+            };
+            Console.WriteLine("Numbers greater than 20:" + string.Join(",", Numbers.Where(n => n > 20)));
+            Console.WriteLine("Even Numbers:" + string.Join(",",Numbers.Where(n=>n%2==0)));
+            Console.WriteLine("Numbers between 10 and 30:" + string.Join(",", Numbers.Where(n => n >=10 && n<=30)));
+            Console.WriteLine("Numbers on odd indexes:" + string.Join(",",Numbers.Where((n,d)=>d%2!=0)));
+            //Filtering + Aggregation
+            Console.WriteLine("_________________________________________________________________");
+            Console.WriteLine("Sum of numbers which are greater than 20:"+Numbers.Where(n=>n>20).Sum());
+            Console.WriteLine("Average of even numbers:" + Numbers.Where(n => n%2==0).Average());
+            Console.WriteLine("Number of numbers between 10 and 30:" + Numbers.Where(n => n >= 10 && n <= 30).Count());
+            Console.WriteLine("Max even number:" + Numbers.Where(n => n%2==0).Max());
+            Console.WriteLine("Numbers which are divisible by both 3 and 5.:" +string.Join(",", Numbers.Where(n => n % 3 == 0 && n%5==0)));
+            //Order numbers 
+            Console.WriteLine("_________________________________________________________________");
+            Numbers.Sort();
+            Console.WriteLine("Order numbers ascending:" + string.Join(",", Numbers));
+            Numbers.Reverse();
+            Console.WriteLine("Order numbers descending:" + string.Join(",", Numbers));
+            Console.WriteLine("Extract the 3 largest numbers in descending order.:" + string.Join(",", Numbers.GetRange(0, 3)));
+            Console.WriteLine("_________________________________________________________________");
+
+
+            //Filtering strings
+            List<string> Names = new List<string>
+            {"Ahmad", "Omar", "Mohammad", "Sara",
+                "Khaled", "Ali", "Abdullah", "Lana"};
+            Console.WriteLine("_________________________________________________________________");
+            Console.WriteLine("Names with more than 4 letters:" + string.Join(", ", Names.Where(n => n.Length > 4)));
+            Console.WriteLine("Names that start with A:" + string.Join(",", Names.Where(n => n.StartsWith("A"))));
+            Console.WriteLine("Names that end with d:" + string.Join(",", Names.Where(n => n.EndsWith("d"))));
+            Console.WriteLine("Names that coniatin m:" + string.Join(",", Names.Where(n => n.Contains("m"))));
+            Names.Sort();
+            Console.WriteLine("Order names ascending:" + string.Join(",", Names));
+            Names.Reverse();
+            Console.WriteLine("Order names descending:" + string.Join(",", Names));
+            Console.WriteLine("Sorting names by length, from shortest to longest:" + string.Join(",", Names.OrderBy(n=>n.Length)));
+            Console.WriteLine("Sorting names by length, from longest to shortest:" + string.Join(",", Names.OrderByDescending(n => n.Length)));
+            Console.WriteLine("_________________________________________________________________");
+
+            //List with clsProduct data type
+            List<clsProduct> Products = new List<clsProduct>
+            {
+                new clsProduct(1, "Laptop", 800, 10),
+                new clsProduct(2, "Mouse", 20, 50),
+                new clsProduct(3, "Keyboard", 45, 30),
+                new clsProduct(4, "Monitor", 250, 15),
+                new clsProduct(5, "Headphones", 90, 5),
+                new clsProduct(6, "Printer", 180, 8),
+                new clsProduct(7, "USB", 10, 100),
+                new clsProduct(8, "Tablet", 400, 3)
+            };
+            //Extract the products with a quantity greater than 5, then sort them by inventory value in descending order
+            Console.WriteLine("Extract the products with a quantity greater than 5, then sort them by inventory value in descending order:");
+            foreach (clsProduct p in
+                Products.Where(n => n.Quantity > 5).OrderByDescending(n => n.Price*n.Quantity))
+                Console.WriteLine(p.Name+",price:"+p.Price+",quantity:"+p.Quantity);
+
+            Console.WriteLine("_________________________________________________________________");
+            Console.WriteLine("The 3 most expensive products:");
+            foreach (clsProduct p in
+                Products.OrderByDescending(n => n.Price).Take(3))
+                Console.WriteLine(p.Name + ",price:" + p.Price + ",quantity:" + p.Quantity);
+
+            Console.ReadKey();
+
+        }
+    }
+}
