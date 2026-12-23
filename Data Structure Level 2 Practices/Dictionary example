@@ -1,0 +1,63 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace Dictionary_example
+{
+    internal class Program
+    {
+        public class clsProduct
+        {
+            public int ID { get; set; }
+            public string Name { get; set; }
+            public decimal Price { get; set; }
+            public int Quantity { get; set; }
+            public clsProduct(int ID, string Name, decimal Price, int Quantity)
+            {
+                this.ID = ID;
+                this.Name = Name;
+                this.Price = Price;
+                this.Quantity = Quantity;
+            }
+        }
+        static void Main(string[] args)
+        {
+            Dictionary<int, clsProduct> Products = new Dictionary<int, clsProduct>();
+            Products.Add(1, new clsProduct(1, "Laptop", 100, 5));
+            Products.Add(2, new clsProduct(2, "Mouse", 25, 20));
+            Products.Add(3, new clsProduct(3, "Printer", 500, 3));
+            Products.Add(4, new clsProduct(4, "Keyboard", 15, 20));
+            Products.Add(5, new clsProduct(5, "Pen", 3, 5));
+
+            Console.WriteLine("All products:");
+            foreach(KeyValuePair<int,clsProduct> item in Products)
+            {
+                Console.WriteLine("Product ID:" + item.Key + ",Name:" + item.Value.Name);
+            }
+            Console.WriteLine("_________________________________________________________________");
+            Console.WriteLine("The total number of products:"+Products.Count);
+            Console.WriteLine("_________________________________________________________________");
+
+            Console.WriteLine("Details about product that has ID=3:");
+            Console.WriteLine("Name:" + Products[3].Name);
+            Console.WriteLine("Price:" + Products[3].Price);
+            Console.WriteLine("Quantity:" + Products[3].Quantity);
+            Console.WriteLine("_________________________________________________________________");
+
+            Console.WriteLine("Is thier a product with ID=10?"+ Products.ContainsKey(10));
+            Console.WriteLine("_________________________________________________________________");
+
+            Products[2].Price = 19;
+            Products.Remove(4);
+            Console.WriteLine("Products after updates:");
+            foreach (KeyValuePair<int, clsProduct> item in Products)
+            {
+                Console.WriteLine("Product ID:" + item.Key + ",Name:" + item.Value.Name);
+            }
+            Console.ReadKey();
+
+        }
+    }
+}
