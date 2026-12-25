@@ -1,0 +1,61 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace Dictionary_example
+{
+    internal class Program
+    {
+        public class clsProduct
+        {
+            public int ID { get; set; }
+            public string Name { get; set; }
+            public decimal Price { get; set; }
+            public int Quantity { get; set; }
+            public clsProduct(int ID, string Name, decimal Price, int Quantity)
+            {
+                this.ID = ID;
+                this.Name = Name;
+                this.Price = Price;
+                this.Quantity = Quantity;
+            }
+        }
+        static void Main(string[] args)
+        {
+            Dictionary<int, clsProduct> Products = new Dictionary<int, clsProduct>();
+            Products.Add(1, new clsProduct(1, "Laptop", 100, 5));
+            Products.Add(2, new clsProduct(2, "Mouse", 25, 20));
+            Products.Add(3, new clsProduct(3, "Printer", 500, 3));
+            Products.Add(4, new clsProduct(4, "Keyboard", 15, 20));
+            Products.Add(5, new clsProduct(5, "Pen", 3, 5));
+
+            Console.WriteLine("All products:");
+            foreach(KeyValuePair<int,clsProduct> item in Products)
+            {
+                Console.WriteLine("Product ID:" + item.Key + ",Name:" + item.Value.Name);
+            }
+           
+            //LINQ with dictionaries
+            Console.WriteLine("_________________________________________________________________");
+            var ExpensiveProducts = Products.Select(i => new { ProductName = i.Value.Name, TotalValue = i.Value.Quantity * i.Value.Price }).Where(i=>i.TotalValue>=500);
+            foreach(var item in  ExpensiveProducts) 
+            {
+                Console.WriteLine($"Product name:{item.ProductName},Total value:{item.TotalValue}");
+            }
+            Console.WriteLine("_________________________________________________________________");
+            Console.WriteLine("Sorted products by price:");
+            var SortedProductsByPrice = Products.OrderBy(i => i.Value.Price);
+            foreach (var item in SortedProductsByPrice)
+            {
+                Console.WriteLine($"Product name:{item.Value.Name},Price:{item.Value.Price}");
+            }
+            Console.WriteLine("_________________________________________________________________");
+            var TotalQuantites = Products.Sum(i => i.Value.Quantity);
+            Console.WriteLine($"Total present quantities:{TotalQuantites}");
+            Console.ReadKey();
+
+        }
+    }
+}
