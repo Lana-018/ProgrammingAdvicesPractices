@@ -1,0 +1,43 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace LINQ_queries_with_dictionary
+{
+    internal class Program
+    {
+        static void Main(string[] args)
+        {
+            Dictionary<string, string> Products = new Dictionary<string, string>();
+            Products.Add("Apple", "Vegetables&Fruits");
+            Products.Add("Broom", "Cleaning");
+            Products.Add("Banana", "Vegetables&Fruits");
+            Products.Add("Chocolate milk", "Milk&Cheese");
+            Products.Add("Zero fat milk", "Milk&Cheese");
+            Products.Add("MarlboroRed", "Tobacco");
+
+            var Categories = Products.GroupBy(p => p.Value);
+            foreach (var group in Categories)
+            {
+                Console.WriteLine($"Category:{group.Key}");
+                foreach (var category in group)
+                {
+                    Console.WriteLine($"-Product:{category.Key}");
+                }
+            }
+
+            Console.WriteLine("--------------------------------------------------------");
+            Console.WriteLine("Sorted products:");
+            var SortedProducts=Products.OrderBy(p => p.Value).Select(p=>p);
+            foreach(var p in SortedProducts)
+            {
+                Console.WriteLine($"Category:{p.Value},Product:{p.Key}");
+
+            }
+            
+            Console.ReadKey();
+        }
+    }
+}
